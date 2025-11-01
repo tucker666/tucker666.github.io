@@ -1,0 +1,128 @@
+/* --- Global Styles & Variables --- */
+:root {
+    /* Edit theme colors here */
+    --primary-color: #2a628f; /* A professional blue */
+    --secondary-color: #f8f9fa; /* A light gray for backgrounds */
+    --text-color: #343a40; /* Dark gray for text */
+    --light-text-color: #6c757d; /* Lighter gray for subtext */
+    --border-color: #dee2e6; /* Border color */
+}
+
+/* --- Resets & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Enables smooth scrolling */
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: #fff;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+section:last-of-type {
+    border-bottom: none;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.25rem; color: var(--text-color); }
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+ul { list-style-position: inside; }
+
+/* --- Navbar --- */
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar .container { display: flex; justify-content: space-between; align-items: center; }
+.navbar .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+.navbar nav ul { display: flex; list-style: none; }
+.navbar nav li { margin-left: 25px; }
+.navbar nav a { font-weight: 500; }
+
+/* --- About Section --- */
+.about-section { padding-top: 60px; }
+.profile { display: flex; align-items: center; gap: 40px; margin-bottom: 30px; }
+.profile-pic { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--secondary-color); }
+.profile-info p { margin: 5px 0; color: var(--light-text-color); }
+.profile-info p strong { color: var(--text-color); }
+.social-links { margin-top: 20px; display: flex; align-items: center; gap: 15px; }
+.social-links .button { background-color: var(--primary-color); color: #fff; padding: 10px 15px; border-radius: 5px; font-weight: bold; }
+.social-links .button:hover { background-color: #1e4a6d; text-decoration: none; }
+.social-links i { font-size: 1.8rem; color: var(--light-text-color); transition: color 0.3s; }
+.social-links i:hover { color: var(--primary-color); }
+.bio p { text-align: justify; }
+
+/* --- Experience & Education (Timeline style) --- */
+.timeline { position: relative; }
+.timeline-item { padding: 10px 0 20px 30px; border-left: 2px solid var(--primary-color); position: relative; }
+.timeline-item:last-child { border-bottom: none; }
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 15px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 3px solid #fff;
+}
+.timeline-item p { margin: 5px 0; }
+.timeline-item .date { color: var(--light-text-color); font-style: italic; font-size: 0.9rem; }
+.timeline-item ul { margin-top: 10px; padding-left: 20px; }
+
+/* --- Publications Section --- */
+.publication-list { list-style: none; counter-reset: pub-counter; }
+.publication-list li { counter-increment: pub-counter; margin-bottom: 25px; padding-left: 40px; position: relative; }
+.publication-list li::before { content: "[" counter(pub-counter) "]"; position: absolute; left: 0; top: 0; font-weight: bold; color: var(--primary-color); }
+.publication-list p { margin: 0; }
+.publication-list a { font-weight: bold; margin-right: 10px; }
+
+/* --- Footer --- */
+footer { background-color: var(--secondary-color); color: var(--light-text-color); text-align: center; padding: 20px 0; margin-top: 40px; }
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+
+    .navbar .container { flex-direction: column; }
+    .navbar nav { margin-top: 10px; }
+    .navbar nav li { margin: 0 10px; }
+
+    .profile { flex-direction: column; text-align: center; }
+    .social-links { justify-content: center; }
+}
